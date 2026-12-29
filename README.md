@@ -81,7 +81,20 @@ A ferramenta de período recebe `inicio` e `fim` em `AAAA-MM-DD`. Ela inclui amb
 
 Para evitar números sem origem, cada resultado gera frases identificadas. O modelo compõe a resposta selecionando e ordenando essas frases. A interface só aceita identificadores gerados na consulta atual. Se o modelo responder em texto livre, selecionar uma chave inexistente ou exceder cinco rodadas, o chat informa a limitação. O histórico fica na sessão do Streamlit e é reiniciado quando os filtros mudam. Cada pergunta é processada de forma independente.
 
-O [roteador gratuito](https://openrouter.ai/openrouter/free) pode variar em tempo de resposta e disponibilidade. Se alterar o modelo, confira o suporte a ferramentas. A [captura do chat sem chave](docs/chat.png) mostra o estado de configuração. A integração foi exercitada localmente com o SDK e transporte de teste. A validação com o serviço remoto ainda está pendente.
+O [roteador gratuito](https://openrouter.ai/openrouter/free) pode variar em tempo de resposta e disponibilidade. Se alterar o modelo, confira o suporte a ferramentas. A [captura do chat sem chave](docs/chat.png) mostra o estado de configuração.
+
+### Conversa com o OpenRouter
+
+Nas consultas reais com `openrouter/free` e `nvidia/nemotron-3.5-super-vl:free`, os dois modelos selecionaram as mesmas ferramentas e retornaram valores iguais aos do painel.
+
+| Pergunta | Ferramenta escolhida | Resultado |
+| --- | --- | ---: |
+| Qual foi a receita média por cliente? | `media_por_cliente` | R$ 6.951,24 |
+| Qual foi a receita de 01/01/2025 a 31/01/2025? | `vendas_por_periodo` | R$ 44.506,19 |
+
+A captura mostra a conversa no Streamlit com o modelo da NVIDIA. O padrão do projeto continua sendo `openrouter/free`.
+
+![Conversa real no Data Pilot sobre a receita média por cliente e o faturamento de janeiro](docs/conversa.png)
 
 ## Testes
 
