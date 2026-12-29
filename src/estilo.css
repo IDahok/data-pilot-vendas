@@ -1,0 +1,60 @@
+/* Tema local. O menu continua sendo composto por botões do Streamlit. */
+.stMainBlockContainer {max-width: 1500px; padding: 3.2rem 3.2vw 2rem;}
+[data-testid="stHeader"] {background: transparent; height: 2.8rem;}
+[data-testid="stSidebar"] {border-right: 1px solid #dfe6eb;}
+[data-testid="stSidebarUserContent"] {padding: 0 0 1.6rem;}
+[data-testid="stSidebarContent"] {padding: 0 .85rem;}
+.icone {display:inline-flex; font:400 21px/1 "Material Symbols Rounded"; letter-spacing:normal;
+        padding:6px; white-space:nowrap; border-radius:10px;}
+.marca .icone {color:white; background:#07796b; padding:8px; font-size:24px;}
+.marca {display:flex; align-items:center; gap:12px; font-size:24px; letter-spacing:-1px;
+        font-weight:750; color:#183044; margin:0 0 18px;}
+.st-key-menu button {justify-content:flex-start; gap:12px; padding:11px 14px; font-weight:600;}
+.st-key-menu button > div {justify-content:flex-start; width:100%;}
+.st-key-menu button[kind="primary"] {background:#e0f5ef; color:#086655; border-color:transparent;}
+.st-key-menu button[kind="tertiary"] {color:#485e71;}
+.secao, .fonte {border-top:1px solid #e6ecef; margin-top:12px; padding-top:22px;}
+.secao {color:#597082; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1.4px;}
+.fonte {font-size:13px; color:#586e7f;}
+.fonte b {color:#263d51;}
+[data-testid="stHtml"] h1, [data-testid="stHtml"] h2 {
+  color:#152f42; line-height:1.28; padding:0; margin:0; font-weight:700;
+}
+[data-testid="stHtml"] h1 {font-size:31px; letter-spacing:-1px;}
+[data-testid="stHtml"] h2 {font-size:19px; letter-spacing:-.4px;}
+.subtitulo {font-size:14px; color:#607486; line-height:1.55; margin-top:5px;}
+.indicadores, .detalhes {display:grid; grid-template-columns:repeat(4,minmax(0,1fr));}
+.indicadores {gap:16px; margin-top:10px;}
+.card, .detalhes,
+.st-key-graficos [data-testid="stVerticalBlock"]:has(>div>div>[data-testid="stPlotlyChart"]),
+.st-key-sugestoes {border:1px solid #dfe7ed; border-radius:15px; background:white;}
+.card {padding:19px clamp(12px,1.4vw,24px);}
+.rotulo {display:flex; align-items:center; gap:10px; font-size:14px; line-height:1.25; min-height:35px; color:#455e71; font-weight:550;}
+.rotulo .icone {color:#07796b; background:#e1f6f0;}
+.card:nth-child(2) .icone {background:#e9efff; color:#4364bf;}
+.card:nth-child(3) .icone {background:#f2edff; color:#7652b3;}
+.card:nth-child(4) .icone {background:#fff2dd; color:#a9611c;}
+.card strong, .detalhes strong {display:block; color:#152f42; letter-spacing:-.8px; font-weight:700;}
+.card strong {font-size:clamp(22px,1.93vw,32px); margin-top:11px;}
+.st-key-graficos [data-testid="stVerticalBlock"]:has(>div>div>[data-testid="stPlotlyChart"]) {padding:22px;}
+.detalhes {padding:22px 0; color:#556b7f; font-size:14px;}
+.detalhes div {padding:0 1.6vw; border-left:1px solid #e5ebef;}
+.detalhes div:first-child {border-left:0;}
+.detalhes strong {font-size:23px; margin-top:4px;}
+[data-testid="stChatMessage"] pre {font-family:inherit; font-size:16px;}
+@media (max-width:1150px) {
+  .indicadores, .detalhes {grid-template-columns:repeat(2,1fr); row-gap:12px;}
+  .st-key-graficos [data-testid="stHorizontalBlock"] {flex-wrap:wrap;}
+  .st-key-graficos [data-testid="stColumn"] {min-width:min(100%,380px);}
+  .detalhes div {padding-left:20px;}
+}
+@media (max-width:650px) {
+  .stMainBlockContainer {padding:4rem 1rem 1rem;}
+  .indicadores {gap:10px;}
+  .card {padding:13px 10px;}
+  .card strong {font-size:clamp(16px,4.9vw,24px);}
+  .rotulo, .detalhes {font-size:12px;}
+  .rotulo .icone {display:none;}
+  .detalhes strong {font-size:19px;}
+  .st-key-graficos [data-testid="stVerticalBlock"]:has(>div>div>[data-testid="stPlotlyChart"]) {padding:14px;}
+}
